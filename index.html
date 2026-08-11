@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPilot AI — Your AI-Powered Career Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="app-body">
+
+    <!-- Global Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Confirmation Modal -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3 id="modal-title" class="modal-title">Confirm Action</h3>
+            <p id="modal-body" class="modal-body">Are you sure you want to proceed?</p>
+            <div class="modal-actions">
+                <button id="modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+                <button id="modal-confirm-btn" class="btn btn-danger">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Wrapper -->
+    <div class="app-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-name">CareerPilot<span class="brand-badge">AI</span></span>
+                        <span class="brand-tagline">Career Copilot</span>
+                    </div>
+                </div>
+                <button id="mobile-menu-close" class="mobile-menu-btn icon-btn" aria-label="Close Menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-group-label">OVERVIEW</div>
+                <a href="#landing" class="nav-item" data-view="landing">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    <span>Landing Page</span>
+                </a>
+                <a href="#dashboard" class="nav-item active" data-view="dashboard">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <span>Dashboard</span>
+                </a>
+
+                <div class="nav-group-label">AI SUITE</div>
+                <a href="#resume-analyzer" class="nav-item" data-view="resume-analyzer">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <span>Resume Analyzer</span>
+                </a>
+                <a href="#job-match" class="nav-item" data-view="job-match">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                    <span>Job Match</span>
+                </a>
+                <a href="#interview-coach" class="nav-item" data-view="interview-coach">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>Interview Coach</span>
+                </a>
+                <a href="#advisor" class="nav-item" data-view="advisor">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2z"/><path d="M12 8v4l3 3"/></svg>
+                    <span>AI Career Advisor</span>
+                </a>
+
+                <div class="nav-group-label">CAREER TOOLS</div>
+                <a href="#skill-gap" class="nav-item" data-view="skill-gap">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span>Skill Gap Analysis</span>
+                </a>
+                <a href="#roadmap" class="nav-item" data-view="roadmap">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 19 21 12 17 5 21 12 2"/></svg>
+                    <span>Career Roadmap</span>
+                </a>
+                <a href="#tracker" class="nav-item" data-view="tracker">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    <span>Job Tracker</span>
+                </a>
+                <a href="#analytics" class="nav-item" data-view="analytics">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                    <span>Analytics</span>
+                </a>
+                <a href="#profile" class="nav-item" data-view="profile">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-mini-card">
+                    <div class="avatar" id="nav-avatar">JS</div>
+                    <div class="user-info">
+                        <span class="user-name" id="nav-user-name">Alex Morgan</span>
+                        <span class="user-role" id="nav-user-role">Frontend Developer</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="mobile-menu-toggle" class="mobile-menu-btn icon-btn" aria-label="Open Menu">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <div class="search-bar-container">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="global-search" placeholder="Search skills, jobs, resources..." class="search-input">
+                        <div id="search-results-dropdown" class="search-dropdown hidden"></div>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <button id="theme-toggle" class="theme-toggle-btn icon-btn" title="Toggle Light/Dark Theme">
+                        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                    <div class="system-status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">AI Engine Active</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic View Container -->
+            <div id="view-container" class="view-container">
+
+                <!-- 1. LANDING PAGE VIEW -->
+                <section id="view-landing" class="view-pane">
+                    <div class="landing-hero">
+                        <div class="hero-badge">Next-Gen Career Intelligence</div>
+                        <h1 class="hero-title">Build Your Career With <span class="gradient-text">Artificial Intelligence</span></h1>
+                        <p class="hero-subtitle">Analyze your resume, discover skill gaps, prepare for high-stakes interviews, and track your career journey in one unified, intelligent workspace.</p>
+                        <div class="hero-cta-group">
+                            <button class="btn btn-primary btn-lg" onclick="app.navigateTo('dashboard')">Explore Workspace</button>
+                            <button class="btn btn-secondary btn-lg" onclick="app.navigateTo('resume-analyzer')">Analyze Resume Now</button>
+                        </div>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-card glass-card">
+                            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                            <h3>AI Resume Analyzer</h3>
+                            <p>Instant scoring, keyword detection, impact metrics, and tailored bullet-point enhancements.</p>
+                        </div>
+                        <div class="feature-card glass-card">
+                            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+                            <h3>Job Match Engine</h3>
+                            <p>Compare your resume against any Job Description to uncover missing skills and keyword matches.</p>
+                        </div>
+                        <div class="feature-card glass-card">
+                            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                            <h3>Interview Coach</h3>
+                            <p>Role-specific mock interview questions with instant evaluation of technical depth and clarity.</p>
+                        </div>
+                        <div class="feature-card glass-card">
+                            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+                            <h3>Skill Gap Analysis</h3>
+                            <p>Visual breakdown of your core competencies vs industry requirements with action steps.</p>
+                        </div>
+                        <div class="feature-card glass-card">
+                            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 19 21 12 17 5 21 12 2"/></svg></div>
+                            <h3>Career Roadmap</h3>
+                            <p>Interactive step-by-step milestone manager to take you from foundational skills to job-ready.</p>
+                        </div>
+                        <div class="feature-card glass-card">
+                            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/></svg></div>
+                            <h3>Application Kanban</h3>
+                            <p>Track job applications, interview schedules, offers, and rejections in a clean board view.</p>
+                        </div>
+                    </div>
+
+                    <footer class="landing-footer glass-card">
+                        <div class="footer-brand">
+                            <span class="brand-name">CareerPilot AI</span>
+                            <p>Empowering global software talent with intelligent career workflows.</p>
+                        </div>
+                        <div class="footer-links">
+                            <span>Privacy Policy</span>
+                            <span>Terms of Service</span>
+                            <span>System Documentation</span>
+                        </div>
+                        <div class="footer-copy">&copy; 2026 CareerPilot AI Platform. All rights reserved.</div>
+                    </footer>
+                </section>
+
+                <!-- 2. DASHBOARD VIEW -->
+                <section id="view-dashboard" class="view-pane active">
+                    <div class="view-header">
+                        <div>
+                            <h1 class="view-title">Command Dashboard</h1>
+                            <p class="view-desc">Overview of your career metrics, active pipeline, and AI recommendations.</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="app.navigateTo('resume-analyzer')">+ Re-Analyze Resume</button>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card glass-card">
+                            <div class="metric-header">
+                                <span class="metric-title">Resume Readiness</span>
+                                <span class="metric-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></span>
+                            </div>
+                            <div class="metric-value" id="dash-resume-score">0/100</div>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill" id="dash-resume-bar" style="width: 0%"></div></div>
+                        </div>
+
+                        <div class="metric-card glass-card">
+                            <div class="metric-header">
+                                <span class="metric-title">Avg Job Match Score</span>
+                                <span class="metric-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+                            </div>
+                            <div class="metric-value" id="dash-match-score">0%</div>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill bg-success" id="dash-match-bar" style="width: 0%"></div></div>
+                        </div>
+
+                        <div class="metric-card glass-card">
+                            <div class="metric-header">
+                                <span class="metric-title">Active Applications</span>
+                                <span class="metric-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/></svg></span>
+                            </div>
+                            <div class="metric-value" id="dash-apps-count">0</div>
+                            <div class="metric-subtext"><span id="dash-interviews-count">0</span> interviews lined up</div>
+                        </div>
+
+                        <div class="metric-card glass-card">
+                            <div class="metric-header">
+                                <span class="metric-title">Roadmap Progress</span>
+                                <span class="metric-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 19 21 12 17 5 21 12 2"/></svg></span>
+                            </div>
+                            <div class="metric-value" id="dash-skills-progress">0%</div>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill bg-warning" id="dash-skills-bar" style="width: 0%"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="glass-card dash-main-chart">
+                            <div class="card-header">
+                                <h3>Career Growth Velocity</h3>
+                                <span class="badge">Last 6 Months</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-career-progress" height="220"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="dash-side-stack">
+                            <div class="glass-card focus-card">
+                                <div class="card-header">
+                                    <h3 class="gradient-text">Today's Career Focus</h3>
+                                </div>
+                                <p id="dash-focus-text">Analyze your target role description to generate custom interview questions and isolate missing tech stack keywords.</p>
+                                <button class="btn btn-secondary btn-sm" onclick="app.navigateTo('job-match')">Start Analysis</button>
+                            </div>
+
+                            <div class="glass-card actions-card">
+                                <h3>Recommended Actions</h3>
+                                <ul class="actions-list" id="dash-actions-list">
+                                    <!-- Dynamic Action Items -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. RESUME ANALYZER VIEW -->
+                <section id="view-resume-analyzer" class="view-pane">
+                    <div class="view-header">
+                        <div>
+                            <h1 class="view-title">AI Resume Analyzer</h1>
+                            <p class="view-desc">Deep inspection of your experience, keyword density, and technical achievements.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-2col">
+                        <div class="glass-card">
+                            <h3>Paste Resume Text</h3>
+                            <div class="form-group margin-top-md">
+                                <textarea id="resume-input-text" class="form-textarea" rows="14" placeholder="Paste your complete resume plain text here (Include Experience, Skills, Education, Projects)..."></textarea>
+                            </div>
+                            <div class="action-bar">
+                                <button class="btn btn-secondary" id="btn-load-sample-resume">Load Sample Resume</button>
+                                <button class="btn btn-primary" id="btn-analyze-resume">
+                                    <span>Run AI Analysis</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card" id="resume-results-card">
+                            <h3>Analysis Summary</h3>
+                            <div class="resume-score-wrapper">
+                                <div class="score-circle-container">
+                                    <svg class="score-circle-svg" viewBox="0 0 120 120">
+                                        <circle class="score-circle-bg" cx="60" cy="60" r="52"/>
+                                        <circle id="resume-circle-fill" class="score-circle-fill" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+                                    </svg>
+                                    <div class="score-text">
+                                        <span id="resume-score-num" class="score-num">0</span>
+                                        <span class="score-label">SCORE</span>
+                                    </div>
+                                </div>
+                                <div class="score-meta">
+                                    <h4 id="resume-verdict-title">Awaiting Input</h4>
+                                    <p id="resume-verdict-desc">Paste your resume text and click 'Run AI Analysis' to extract structural metrics.</p>
+                                </div>
+                            </div>
+
+                            <div class="analysis-sections">
+                                <div class="analysis-box">
+                                    <h4 class="text-success"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Detected Strengths</h4>
+                                    <ul id="resume-strengths-list" class="styled-list">
+                                        <li class="empty-text">No analysis generated yet.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="analysis-box">
+                                    <h4 class="text-danger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Critical Weaknesses</h4>
+                                    <ul id="resume-weaknesses-list" class="styled-list">
+                                        <li class="empty-text">No analysis generated yet.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="analysis-box">
+                                    <h4 class="text-warning"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Optimization Suggestions</h4>
+                                    <ul id="resume-suggestions-list" class="styled-list">
+                                        <li class="empty-text">No analysis generated yet.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. JOB MATCH ANALYZER VIEW -->
+                <section id="view-job-match" class="view-pane">
+                    <div class="view-header">
+                        <div>
+                            <h1 class="view-title">Job Match Engine</h1>
+                            <p class="view-desc">Cross-reference your skill inventory against specific Job Descriptions.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-2col">
+                        <div class="glass-card flex-column">
+                            <div class="form-group flex-1">
+                                <label class="form-label">Your Resume / Profile Summary</label>
+                                <textarea id="match-resume-input" class="form-textarea" rows="8" placeholder="Resume content will auto-sync from Analyzer or profile..."></textarea>
+                            </div>
+                            <div class="form-group flex-1 margin-top-sm">
+                                <label class="form-label">Target Job Description (JD)</label>
+                                <textarea id="match-jd-input" class="form-textarea" rows="8" placeholder="Paste target Job Description here..."></textarea>
+                            </div>
+                            <button class="btn btn-primary margin-top-md" id="btn-run-job-match">Analyze Job Match</button>
+                        </div>
+
+                        <div class="glass-card" id="match-results-pane">
+                            <div class="match-score-banner">
+                                <div class="match-percentage-badge" id="match-percent-display">0%</div>
+                                <div>
+                                    <h3>Target Job Fit</h3>
+                                    <p id="match-verdict-text">Run analysis to see match breakdown.</p>
+                                </div>
+                            </div>
+
+                            <div class="match-details-grid margin-top-md">
+                                <div class="match-box">
+                                    <h4 class="text-success">✓ Matching Skills</h4>
+                                    <div id="match-found-tags" class="tag-cloud">
+                                        <span class="empty-text">No analysis run</span>
+                                    </div>
+                                </div>
+
+                                <div class="match-box">
+                                    <h4 class="text-danger">✕ Missing Skills & Keywords</h4>
+                                    <div id="match-missing-tags" class="tag-cloud">
+                                        <span class="empty-text">No analysis run</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="analysis-box margin-top-md">
+                                <h4>Actionable Match Advice</h4>
+                                <ul id="match-recommendations-list" class="styled-list">
+                                    <li class="empty-text">Paste a Job Description on the left to generate recommendations.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. AI INTERVIEW COACH VIEW -->
+                <section id="view-interview-coach" class="view-pane">
+                    <div class="view-header">
+                        <div>
+                            <h1 class="view-title">AI Interview Coach</h1>
+                            <p class="view-desc">Simulate realistic technical and behavioral technical interviews with scoring.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-30-70">
+                        <div class="glass-card">
+                            <h3>Session Setup</h3>
+                            <div class="form-group margin-top-md">
+                                <label class="form-label">Select Job Role</label>
+                                <select id="interview-role-select" class="form-select">
+                                    <option value="Frontend Developer">Frontend Developer</option>
+                                    <option value="Backend Developer">Backend Developer</option>
+                                    <option value="Full Stack Developer">Full Stack Developer</option>
+                                    <option value="Data Analyst">Data Analyst</option>
+                                    <option value="E-commerce Specialist">E-commerce Specialist</option>
+                                    <option value="Business Analyst">Business Analyst</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group margin-top-sm">
+                                <label class="form-label">Difficulty Level</label>
+                                <select id="interview-diff-select" class="form-select">
+                                    <option value="Beginner">Beginner</option>
+                                    <option value="Intermediate">Intermediate</option>
+                                    <option value="Advanced">Advanced</option>
+                                </select>
+                            </div>
+
+                            <button class="btn btn-primary btn-full margin-top-md" id="btn-start-interview">Start Mock Interview</button>
+                        </div>
+
+                        <div class="glass-card" id="interview-stage-card">
+                            <div id="interview-idle-state" class="empty-state">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                <h3>Ready for Your Interview?</h3>
+                                <p>Select your desired role and difficulty level on the left to start a simulation.</p>
+                            </div>
+
+                            <div id="interview-active-state" class="hidden">
+                                <div class="interview-header">
+                                    <span class="badge" id="interview-cat-badge">Technical</span>
+                                    <span class="interview-progress" id="interview-step-counter">Question 1 of 5</span>
+                                </div>
+
+                                <div class="question-box margin-top-md">
+                                    <h2 id="interview-question-text" class="question-prompt">Question loading...</h2>
+                                </div>
+
+                                <div class="form-group margin-top-md">
+                                    <label class="form-label">Your Response</label>
+                                    <textarea id="interview-answer-input" class="form-textarea" rows="6" placeholder="Type your structured answer here. Include specific technical details, STAR methodology for behavioral..."></textarea>
+                                </div>
+
+                                <div class="action-bar">
+                                    <button class="btn btn-secondary" id="btn-skip-question">Skip</button>
+                                    <button class="btn btn-primary" id="btn-submit-answer">Submit Answer for AI Review</button>
+                                </div>
+
+                                <!-- Evaluation Feedback Box -->
+                                <div id="interview-eval-box" class="eval-card hidden margin-top-md">
+                                    <div class="eval-scores">
+                                        <div class="eval-score-item">
+                                            <span class="eval-label">Overall Answer</span>
+                                            <span class="eval-val" id="eval-score-overall">0/100</span>
+                                        </div>
+                                        <div class="eval-score-item">
+                                            <span class="eval-label">Technical Clarity</span>
+                                            <span class="eval-val" id="eval-score-tech">0/100</span>
+                                        </div>
+                                        <div class="eval-score-item">
+                                            <span class="eval-label">Communication</span>
+                                            <span class="eval-val" id="eval-score-comm">0/100</span>
+                                        </div>
+                                    </div>
+                                    <div class="eval-feedback margin-top-sm">
+                                        <h4>AI Evaluation Feedback:</h4>
+                                        <p id="eval-feedback-text">Feedback will appear here...</p>
+                                    </div>
+                                    <button class="btn btn-primary btn-full margin-top-md" id="btn-next-question">Next Question →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. SKILL GAP ANALYSIS VIEW -->
+                <section id="view-skill-gap" class="view-pane">
+                    <div class="view-header">
+                        <div>
+                            <h1 class="view-title">Skill Gap Analysis</h1>
+                            <p class="view-desc">Compare your skill inventory with industry demands and track proficiency.</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="app.navigateTo('profile')">Manage Skill Inventory</button>
+                    </div>
+
+                    <div class="grid-2col">
+                        <div class="glass-card">
+                            <h3>Current Skill Proficiency</h3>
+                            <div id="skills-progress-list" class="skills-stack margin-top-md">
+                                <!-- Dynamic Skill Progress Bars -->
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <h3>Market Required vs Missing Skills</h3>
+                            <div class="skill-matrices margin-top-md">
+                                <div>
+                                    <h4 class="text-success">Validated Competencies</h4>
+                                    <div id="skill-tags-current" class="tag-cloud margin-top-xs"></div>
+                                </div>
+                                <div class="margin-top-md">
+                                    <h4 class="text-warning">High Priority Skill Gaps</h4>
+                                    <div id="skill-tags-missing" class="tag-cloud margin-top-xs"></div>
+                                </div>
+                            </div>
+
+                            <div class="analysis-box margin-top-md">
+                                <h4>Learning Recommendation Plan</h4>
+                                <ul id="skill-recommendations-list" class="styled-list">
+                                    <!-- Dynamic -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. CAREER ROADMAP VIEW -->
+                <section id="view-roadmap" class="view-pane">
+                    <div class="view-header">
+                        <div>
+                            <h1 class="view-title">Interactive Career Roadmap</h1>
+                            <p class="view-desc">Sequential path from foundation to job readiness. Check off milestones to save progress.</p>
+                        </div>
+                        <div class="roadmap-overall-progress">
+                            <span>Overall Path Completion: </span>
+                            <strong id="roadmap-total-percent">0%</strong>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-container glass-card" id="roadmap-node-list">
+                        <!-- Dynamic Roadmap Nodes -->
+                    </div>
+                </section>
+
+                <!-- 8. JOB APPLICATION TRACKER VIEW -->
+                <section id="view-tracker" class="view-pane">
+                    <div class="view-header">
+                        <div>
+                            <h1 class="view-title">Job Application Kanban</h1>
+                            <p class="view-desc">Manage job search pipelines, interviews, and offer tracking.</p>
+                        </div>
+                        <button class="btn btn-primary" id="btn-open-job-modal">+ Add Job Application</button>
+                    </div>
+
+                    <!-- Job Application Modal -->
+                    <div id="job-modal" class="modal-overlay hidden">
+                        <div class="modal-card modal-wide">
+                            <h3 id="job-modal-title">Add Job Application</h3>
+                            <form id="job-form" class="margin-top-md">
+                                <input type="hidden" id="job-id">
+                                <div class="grid-2col-compact">
+                                    <div class="form-group">
+                                        <label class="form-label">Company Name *</label>
+                                        <input type="text" id="job-company" class="form-input" required placeholder="e.g. Acme Corp">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Job Title *</label>
+                                        <input type="text" id="job-title" class="form-input" required placeholder="e.g. Frontend Engineer">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Location</label>
+                                        <input type="text" id="job-location" class="form-input" placeholder="e.g. Remote / New York">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Application Date</label>
+                                        <input type="date" id="job-date" class="form-input">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Status</label>
+                                        <select id="job-status" class="form-select">
+                                            <option value="Wishlist">Wishlist</option>
+                                            <option value="Applied">Applied</option>
+                                            <option value="Interview">Interview</option>
+                                            <option value="Offer">Offer</option>
+                                            <option value="Rejected">Rejected</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Job Listing URL</label>
+                                        <input type="url" id="job-url" class="form-input" placeholder="https://linkedin.com/jobs/...">
+                                    </div>
+                                </div>
+                                <div class="modal-actions margin-top-md">
+                                    <button type="button" class="btn btn-secondary" id="job-modal-close">Cancel</button>
+                                    <button type="submit" class="btn btn-primary">Save Application</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Kanban Board Grid -->
+                    <div class="kanban-board">
+                        <div class="kanban-column" data-status="Wishlist">
+                            <div class="kanban-header">
+                                <span class="status-indicator wishlist"></span>
+                                <h4>Wishlist</h4>
+                                <span class="kanban-count" id="count-Wishlist">0</span>
+                            </div>
+                            <div class="kanban-cards" id="cards-Wishlist"></div>
+                        </div>
+
+                        <div class="kanban-column" data-status="Applied">
+                            <div class="kanban-header">
+                                <span class="status-indicator applied"></span>
+                                <h4>Applied</h4>
+                                <span class="kanban-count" id="count-Applied">0</span>
+                            </div>
+                            <div class="kanban-cards" id="cards-Applied"></div>
+                        </div>
+
+                        <div class="kanban-column" data-status="Interview">
+                            <div class="kanban-header">
+                                <span class="status-indicator interview"></span>
+                                <h4>Interview</h4>
+                                <span class="kanban-count" id="count-Interview">0</span>
+                            </div>
+                            <div class="kanban-cards" id="cards-Interview"></div>
+                        </div>
+
+                        <div class="kanban-column" data-status="Offer">
+                            <div class="kanban-header">
+                                <span class="status-indicator offer"></span>
+                                <h4>Offer</h4>
+                                <span class="kanban-count" id="count-Offer">0</span>
+                            </div>
+                            <div class="kanban-cards" id="cards-Offer"></div>
+                        </div>
+
+                        <div class="kanban-column" data-status="Rejected">
+                            <div class="kanban-header">
+                                <span class="status-indicator rejected"></span>
+                                <h4>Rejected</h4>
+                                <span class="kanban-count" id="count-Rejected">0</span>
+                            </div>
+                            <div class="kanban-cards" id="cards-Rejected"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 9. CAREER ANALYTICS VIEW -->
+                <section id="view-analytics" class="view-pane">
+                    <div class="view-header">
+                        <div>
+                            <h1 class="view-title">Career Search Analytics</h1>
+                            <p class="view-desc">Quantitative insights into your job applications, conversion ratios, and practice metrics.</p>
+                        </div>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card glass-card">
+                            <span class="metric-title">Total Applications</span>
+                            <div class="metric-value" id="analytics-total-apps">0</div>
+                        </div>
+                        <div class="metric-card glass-card">
+                            <span class="metric-title">Interview Conversion</span>
+                            <div class="metric-value" id="analytics-conversion">0%</div>
+                        </div>
+                        <div class="metric-card glass-card">
+                            <span class="metric-title">Offers Received</span>
+                            <div class="metric-value text-success" id="analytics-offers">0</div>
+                        </div>
+                        <div class="metric-card glass-card">
+                            <span class="metric-title">Mock Interviews Done</span>
+                            <div class="metric-value" id="analytics-interviews-done">0</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2col margin-top-md">
+                        <div class="glass-card">
+                            <h3>Application Status Ratio</h3>
+                            <div class="chart-container">
+                                <canvas id="chart-status-pie" height="220"></canvas>
+                            </div>
+                        </div>
+                        <div class="glass-card">
+                            <h3>Monthly Velocity</h3>
+                            <div class="chart-container">
+                                <canvas id="chart-monthly-bar" height="220"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 10. AI CAREER ADVISOR VIEW -->
+                <section id="view-advisor" class="view-pane">
+                    <div class="view-header">
+                        <div>
+                            <h1 class="view-title">AI Career Advisor</h1>
+                            <p class="view-desc">Conversational guidance engine synced to your profile, resume, and application tracker.</p>
+                        </div>
+                    </div>
+
+                    <div class="chat-wrapper glass-card">
+                        <div class="chat-messages" id="chat-messages-container">
+                            <div class="chat-bubble ai">
+                                <div class="chat-avatar">AI</div>
+                                <div class="chat-content">
+                                    <p>Hello! I am your <strong>CareerPilot AI Advisor</strong>. I have analyzed your active profile and skills. How can I help you today?</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chat-quick-queries">
+                            <button class="chip-btn" data-query="How can I improve my resume score?">How can I improve my resume?</button>
+                            <button class="chip-btn" data-query="What skills should I learn next for Frontend?">What skills should I learn next?</button>
+                            <button class="chip-btn" data-query="Am I ready for a Frontend Developer job?">Am I job ready?</button>
+                            <button class="chip-btn" data-query="How can I prepare for technical interviews?">Interview prep tips</button>
+                        </div>
+
+                        <div class="chat-input-bar">
+                            <input type="text" id="chat-input" class="form-input" placeholder="Ask your AI advisor anything regarding your career...">
+                            <button class="btn btn-primary" id="chat-send-btn">Send</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 11. PROFILE & SETTINGS VIEW -->
+                <section id="view-profile" class="view-pane">
+                    <div class="view-header">
+                        <div>
+                            <h1 class="view-title">User Profile & Settings</h1>
+                            <p class="view-desc">Manage your core details, target target job roles, and saved skill portfolio.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <form id="profile-form">
+                            <div class="grid-2col-compact">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" id="prof-name" class="form-input" value="Alex Morgan">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Target Career Goal</label>
+                                    <input type="text" id="prof-role" class="form-input" value="Frontend Developer">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Education Background</label>
+                                    <input type="text" id="prof-edu" class="form-input" value="B.S. in Computer Science">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Years of Experience</label>
+                                    <input type="text" id="prof-exp" class="form-input" value="2 Years">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">GitHub Profile Link</label>
+                                    <input type="url" id="prof-github" class="form-input" value="https://github.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">LinkedIn Profile Link</label>
+                                    <input type="url" id="prof-linkedin" class="form-input" value="https://linkedin.com">
+                                </div>
+                            </div>
+
+                            <div class="form-group margin-top-md">
+                                <label class="form-label">Known Skills (Comma Separated)</label>
+                                <textarea id="prof-skills" class="form-textarea" rows="3">HTML, CSS, JavaScript, Git, React, REST APIs</textarea>
+                            </div>
+
+                            <div class="action-bar margin-top-md">
+                                <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+            </div> <!-- /view-container -->
+        </main>
+    </div> <!-- /app-layout -->
+
+    <script src="script.js"></script>
+</body>
+</html>
